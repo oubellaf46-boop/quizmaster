@@ -44,6 +44,12 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## Quiz, tests et examens
+
+L’application conserve les comptes, quiz, résultats et préférences de langue dans le stockage local du navigateur. Les comptes d’exemple sont `prof@est.ma` / `prof123` pour le professeur et une adresse e-mail valide avec un numéro Apogée de 7 chiffres pour l’étudiant (ex. `etudiant@etu.ma` / `2612345`). Cette authentification locale est destinée à la démonstration et ne remplace pas une authentification sécurisée côté serveur.
+
+Les données de démonstration sont dans `public/assets/quiz.json` et les traductions dans `public/assets/i18n/`. Lancer `npm start` pour le serveur, `npm run build` pour vérifier la compilation et `npm test -- --watch=false` pour exécuter les tests.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

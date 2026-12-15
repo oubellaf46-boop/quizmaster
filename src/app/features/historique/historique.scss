@@ -1,0 +1,10 @@
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+h1 { color: #27367f; }
+.history-list { display: grid; gap: .75rem; }
+.history-entry { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid #dfe3f2; border-radius: .55rem; background: white; }
+.history-entry h2 { margin: 0; font-size: 1.1rem; }
+.history-entry p { margin: .35rem 0 0; color: #4a4e62; }
+.score { color: #27367f; white-space: nowrap; }
+.cheating { color: #b42318 !important; font-weight: 700; }
+.clear { min-height: 2.5rem; padding: .5rem .75rem; border: 1px solid #b42318; border-radius: .35rem; background: white; color: #8d1717; font: inherit; cursor: pointer; }
+@media (max-width: 360px) { .history-entry { align-items: flex-start; padding: .8rem; } }

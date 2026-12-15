@@ -1,0 +1,41 @@
+@if (quiz(); as quizData) {
+  @if (questionCourante(); as question) {
+    <section class="quiz-panel" aria-live="polite">
+      <header class="quiz-header">
+        <div>
+          <p class="quiz-type">{{ quizData.titre }} · {{ i18n.t(type() === 'exam' ? 'examen' : type()) }}</p>
+          <h1>{{ i18n.t('questionProgress') }} {{ questionIndex() + 1 }} / {{ quizData.questions.length }}</h1>
+        </div>
+        <p class="timer" role="timer" [attr.aria-label]="i18n.t('tempsRestant')">{{ timer.tempsRestant() }} s</p>
+      </header>
+      <h2 class="question">{{ question.enonce }}</h2>
+      <div class="answers">
+        @for (reponse of question.reponses; track $index; let i = $index) {
+          <button
+            type="button"
+            class="answer"
+            [class.selected]="selectedIndex() === i"
+            [class.correct]="type() !== 'exam' && selectedIndex() !== null && reponse.correcte"
+            [class.wrong]="type() !== 'exam' && selectedIndex() === i && !reponse.correcte"
+            [attr.aria-pressed]="selectedIndex() === i"
+            [disabled]="selectedIndex() !== null"
+            (click)="choisirReponse(i)">
+            {{ reponse.texte }}
+          </button>
+        }
+      </div>
+      @if (type() === 'test' && selectedIndex() !== null && question.explication) {
+        <p class="explanation"><strong>{{ i18n.t('explication') }} :</strong> {{ question.explication }}</p>
+      }
+      @if (selectedIndex() !== null) {
+        <button type="button" class="next" (click)="questionSuivante()">{{ i18n.t('suivant') }}</button>
+      }
+    </section>
+  }
+} @else {
+  <section class="quiz-panel">
+    <h1>{{ i18n.t('quizIndisponible') }}</h1>
+    <p>{{ i18n.t('quizIndisponibleDetail') }}</p>
+    <a routerLink="/catalogue">{{ i18n.t('retourCatalogue') }}</a>
+  </section>
+}

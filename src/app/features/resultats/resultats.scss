@@ -1,0 +1,17 @@
+.results { max-width: 48rem; margin: auto; }
+.score-card, .detail { margin-bottom: 1rem; padding: 1.25rem; border: 1px solid #dfe3f2; border-radius: .65rem; background: white; }
+.score-card { text-align: center; box-shadow: 0 6px 20px #17255410; }
+.score-card h1 { margin: .4rem; color: #27367f; }
+.type { color: #4656a7; font-weight: 700; text-transform: uppercase; }
+.score { margin: .5rem; color: #27367f; font-size: 2.4rem; font-weight: 800; }
+.submitted { padding: .8rem 1rem; border-radius: .4rem; background: #e9ebf6; color: #27367f; font-weight: 700; }
+.cheating { padding: .8rem 1rem; border: 1px solid #c62828; border-radius: .4rem; background: #fff0f0; color: #8d1717; font-weight: 700; }
+.details h2 { color: #27367f; }
+.detail h3 { margin-top: 0; line-height: 1.4; }
+.status { font-weight: 700; }
+.status.good { color: #137547; }
+.status.bad { color: #b42318; }
+.explanation { padding: .7rem; border-inline-start: 4px solid #3f51b5; background: #f3f5fc; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.actions a, .results > a { display: inline-block; padding: .7rem 1rem; border-radius: .35rem; background: #3f51b5; color: white; text-decoration: none; font-weight: 700; }
+.actions a.secondary { border: 1px solid #3f51b5; background: white; color: #27367f; }

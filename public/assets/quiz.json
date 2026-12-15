@@ -1,0 +1,89 @@
+[
+  {
+    "id": "quiz-javascript-fondamentaux",
+    "titre": "Fondamentaux JavaScript",
+    "categorie": "Programmation",
+    "difficulte": "Facile",
+    "type": "quiz",
+    "questions": [
+      {
+        "id": "javascript-1",
+        "enonce": "Quel mot-clé déclare une variable dont la valeur peut changer ?",
+        "reponses": [
+          { "texte": "const", "correcte": false },
+          { "texte": "let", "correcte": true },
+          { "texte": "static", "correcte": false }
+        ],
+        "explication": "let déclare une variable réassignable dans une portée de bloc."
+      },
+      {
+        "id": "javascript-2",
+        "enonce": "Quel type représente une valeur vraie ou fausse ?",
+        "reponses": [
+          { "texte": "boolean", "correcte": true },
+          { "texte": "string", "correcte": false },
+          { "texte": "number", "correcte": false }
+        ],
+        "explication": "Le type boolean ne contient que true ou false."
+      }
+    ]
+  },
+  {
+    "id": "test-angular-signaux",
+    "titre": "Test Angular et signaux",
+    "categorie": "Développement web",
+    "difficulte": "Moyen",
+    "type": "test",
+    "questions": [
+      {
+        "id": "angular-test-1",
+        "enonce": "Quelle fonction crée un état réactif dans Angular ?",
+        "reponses": [
+          { "texte": "signal()", "correcte": true },
+          { "texte": "state()", "correcte": false },
+          { "texte": "reactive()", "correcte": false }
+        ],
+        "explication": "signal() crée une valeur réactive qui peut être lue et mise à jour."
+      },
+      {
+        "id": "angular-test-2",
+        "enonce": "Quel bloc affiche un contenu conditionnel avec le nouveau contrôle de flux ?",
+        "reponses": [
+          { "texte": "@if", "correcte": true },
+          { "texte": "@when", "correcte": false },
+          { "texte": "@condition", "correcte": false }
+        ],
+        "explication": "@if est le bloc de contrôle de flux conditionnel des templates Angular."
+      }
+    ]
+  },
+  {
+    "id": "exam-culture-generale",
+    "titre": "Examen de culture générale",
+    "categorie": "Culture générale",
+    "difficulte": "Moyen",
+    "type": "exam",
+    "questions": [
+      {
+        "id": "culture-exam-1",
+        "enonce": "Quelle est la capitale du Maroc ?",
+        "reponses": [
+          { "texte": "Casablanca", "correcte": false },
+          { "texte": "Rabat", "correcte": true },
+          { "texte": "Marrakech", "correcte": false }
+        ],
+        "explication": "Rabat est la capitale administrative et politique du Maroc."
+      },
+      {
+        "id": "culture-exam-2",
+        "enonce": "Combien de côtés possède un hexagone ?",
+        "reponses": [
+          { "texte": "Cinq", "correcte": false },
+          { "texte": "Six", "correcte": true },
+          { "texte": "Huit", "correcte": false }
+        ],
+        "explication": "Un hexagone est un polygone à six côtés."
+      }
+    ]
+  }
+]

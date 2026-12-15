@@ -1,0 +1,24 @@
+<section>
+  <header class="heading">
+    <h1>{{ i18n.t('historique') }}</h1>
+    @if (resultats().length > 0) {
+      <button type="button" class="clear" (click)="effacer()">{{ i18n.t('effacerHistorique') }}</button>
+    }
+  </header>
+  <div class="history-list">
+    @for (resultat of resultats(); track $index) {
+      <article class="history-entry">
+        <div>
+          <h2>{{ resultat.quizTitre }}</h2>
+          <p>{{ i18n.t(resultat.type === 'exam' ? 'examen' : (resultat.type || 'quiz')) }} · {{ resultat.date | date:'short' }}</p>
+          <p>{{ resultat.pseudo }}@if (resultat.etudiantEmail) { · {{ resultat.etudiantEmail }} }</p>
+          @if (resultat.apogee) { <p>{{ i18n.t('apogee') }} : {{ resultat.apogee }}</p> }
+          @if (resultat.tricheDetectee) { <p class="cheating">{{ i18n.t('changerOnglet') }}</p> }
+        </div>
+        <strong class="score">{{ resultat.score }} / {{ resultat.total }}</strong>
+      </article>
+    } @empty {
+      <p>{{ i18n.t('historiqueVide') }}</p>
+    }
+  </div>
+</section>
