@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../core/services/i18n.service';
 import { Resultat } from '../../shared/models/quiz.model';
+import { calculerNoteSur20 } from '../../shared/utils/resultat.utils';
 
 @Component({
   selector: 'app-resultats',
@@ -16,6 +17,12 @@ export class Resultats {
     const resultat = this.resultat();
     return resultat && resultat.total > 0
       ? Math.round((resultat.score / resultat.total) * 100)
+      : 0;
+  });
+  readonly noteSur20 = computed(() => {
+    const resultat = this.resultat();
+    return resultat
+      ? resultat.noteSur20 ?? calculerNoteSur20(resultat.score, resultat.total)
       : 0;
   });
 

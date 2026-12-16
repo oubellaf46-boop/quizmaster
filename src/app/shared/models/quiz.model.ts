@@ -36,6 +36,7 @@ export interface Resultat {
   type: TypeQuiz;
   score: number;
   total: number;
+  noteSur20?: number;
   date: string;
   pseudo: string;
   etudiantEmail?: string;

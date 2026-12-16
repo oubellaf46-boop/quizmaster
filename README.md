@@ -46,9 +46,11 @@ ng test
 
 ## Quiz, tests et examens
 
-L’application conserve les comptes, quiz, résultats et préférences de langue dans le stockage local du navigateur. Les comptes d’exemple sont `prof@est.ma` / `prof123` pour le professeur et une adresse e-mail valide avec un numéro Apogée de 7 chiffres pour l’étudiant (ex. `etudiant@etu.ma` / `2612345`). Cette authentification locale est destinée à la démonstration et ne remplace pas une authentification sécurisée côté serveur.
+L’application conserve les comptes, quiz, résultats, liste des étudiants autorisés et préférences de langue dans le stockage local du navigateur. Connectez-vous comme professeur avec `prof@est.ma` / `prof123`, puis ajoutez un étudiant depuis « Gestion des étudiants ». Un étudiant peut se connecter uniquement avec l’e-mail et le numéro Apogée à 7 chiffres correspondant à une entrée de cette liste. Cette authentification locale est destinée à la démonstration et ne remplace pas une authentification sécurisée côté serveur.
 
 Les données de démonstration sont dans `public/assets/quiz.json` et les traductions dans `public/assets/i18n/`. Lancer `npm start` pour le serveur, `npm run build` pour vérifier la compilation et `npm test -- --watch=false` pour exécuter les tests.
+
+Les nouveaux quiz doivent avoir entre 10 et 40 questions. Chaque résultat affiche la note ramenée sur 20; l'historique affiche aussi la moyenne générale des tentatives.
 
 ## Running end-to-end tests
 

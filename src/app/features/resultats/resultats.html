@@ -10,6 +10,7 @@
       <p class="type">{{ i18n.t(result.type === 'exam' ? 'examen' : (result.type || 'quiz')) }}</p>
       <h1>{{ result.quizTitre }}</h1>
       <p class="score">{{ result.score }} / {{ result.total }}</p>
+      <p class="grade">{{ i18n.t('noteSur20') }} : <strong>{{ noteSur20() }} / 20</strong></p>
       <p>{{ i18n.t('tauxReussite') }} : {{ tauxReussite() }}%</p>
       <p>{{ result.pseudo }}@if (result.etudiantEmail) { · {{ result.etudiantEmail }} }</p>
     </header>

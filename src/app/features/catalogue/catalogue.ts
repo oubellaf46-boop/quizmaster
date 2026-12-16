@@ -24,12 +24,14 @@ import { I18nService } from '../../core/services/i18n.service';
     </section>
   `,
   styles: [`
-    h1 { color: #27367f; }
+    h1 { color: var(--color-ink); }
     .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-    .quiz-card { padding: 1.25rem; border: 1px solid #dfe3f2; border-radius: .65rem; box-shadow: 0 5px 16px #17255410; }
+    .quiz-card { padding: 1.25rem; border: 1px solid var(--color-line); border-radius: .75rem; background: var(--color-surface); box-shadow: var(--shadow-card); transition: transform .2s ease, box-shadow .2s ease; animation: enter-up .4s ease both; }
+    .quiz-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px #0c234018; }
     .quiz-card h2 { margin: .4rem 0; }
-    .category { color: #4656a7; font-weight: 700; }
-    .quiz-card a { display: inline-block; margin-top: .75rem; padding: .6rem .9rem; border-radius: .35rem; background: #3f51b5; color: white; text-decoration: none; font-weight: 700; }
+    .category { color: var(--color-blue-dark); font-weight: 700; }
+    .quiz-card a { display: inline-block; margin-top: .75rem; padding: .6rem .9rem; border-radius: .45rem; background: var(--color-blue); color: white; text-decoration: none; font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) { .quiz-card { animation: none; transition: none; } }
   `],
 })
 export class Catalogue {

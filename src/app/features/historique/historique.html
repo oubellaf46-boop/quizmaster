@@ -1,6 +1,7 @@
 <section>
   <header class="heading">
     <h1>{{ i18n.t('historique') }}</h1>
+    <p class="average">{{ i18n.t('moyenneGenerale') }} <strong>{{ moyenneGenerale() }} / 20</strong></p>
     @if (resultats().length > 0) {
       <button type="button" class="clear" (click)="effacer()">{{ i18n.t('effacerHistorique') }}</button>
     }
@@ -15,7 +16,7 @@
           @if (resultat.apogee) { <p>{{ i18n.t('apogee') }} : {{ resultat.apogee }}</p> }
           @if (resultat.tricheDetectee) { <p class="cheating">{{ i18n.t('changerOnglet') }}</p> }
         </div>
-        <strong class="score">{{ resultat.score }} / {{ resultat.total }}</strong>
+        <strong class="score">{{ resultat.noteSur20 ?? (resultat.total > 0 ? (resultat.score / resultat.total * 20 | number:'1.0-2') : 0) }} / 20</strong>
       </article>
     } @empty {
       <p>{{ i18n.t('historiqueVide') }}</p>

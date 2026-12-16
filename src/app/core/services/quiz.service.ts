@@ -1,6 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { EntreeClassement, Question, Quiz, Resultat, TypeQuiz } from '../../shared/models/quiz.model';
+import { calculerNoteSur20 } from '../../shared/utils/resultat.utils';
+
+interface StatistiquesNotes {
+  somme: number;
+  nombre: number;
+}
 
 type QuizStocke = Omit<Quiz, 'type' | 'questions'> & {
   type?: TypeQuiz;
@@ -33,9 +39,17 @@ export class QuizService {
 
   sauvegarderResultat(resultat: Resultat): void {
     const historique = this.getHistorique();
-    historique.unshift(resultat);
+    const noteSur20 = calculerNoteSur20(resultat.score, resultat.total);
+    const resultatNote = { ...resultat, noteSur20 };
+    const statistiques = this.lireStatistiquesNotes(historique);
+    const statistiquesActualisees = {
+      somme: statistiques.somme + noteSur20,
+      nombre: statistiques.nombre + 1,
+    };
+    historique.unshift(resultatNote);
     localStorage.setItem('qm_historique', JSON.stringify(historique.slice(0, 10)));
-    localStorage.setItem('qm_dernier_resultat', JSON.stringify(resultat));
+    localStorage.setItem('qm_dernier_resultat', JSON.stringify(resultatNote));
+    localStorage.setItem('qm_statistiques_notes', JSON.stringify(statistiquesActualisees));
   }
 
   getHistorique(): Resultat[] {
@@ -45,6 +59,15 @@ export class QuizService {
 
   effacerHistorique(): void {
     localStorage.removeItem('qm_historique');
+    localStorage.removeItem('qm_dernier_resultat');
+    localStorage.removeItem('qm_statistiques_notes');
+  }
+
+  getMoyenneGenerale(): number {
+    const statistiques = this.lireStatistiquesNotes(this.getHistorique());
+    return statistiques.nombre > 0
+      ? Math.round((statistiques.somme / statistiques.nombre) * 100) / 100
+      : 0;
   }
 
   ajouterAuClassement(quizId: string, pseudo: string, score: number): void {
@@ -93,5 +116,26 @@ export class QuizService {
   private getClassements(): Record<string, EntreeClassement[]> {
     const donnees = localStorage.getItem('qm_classements');
     return donnees ? JSON.parse(donnees) as Record<string, EntreeClassement[]> : {};
+  }
+
+  private lireStatistiquesNotes(historique: Resultat[]): StatistiquesNotes {
+    const donnees = localStorage.getItem('qm_statistiques_notes');
+    if (donnees) {
+      const statistiques = JSON.parse(donnees) as Partial<StatistiquesNotes>;
+      if (
+        typeof statistiques.somme === 'number' &&
+        Number.isFinite(statistiques.somme) &&
+        typeof statistiques.nombre === 'number' &&
+        Number.isInteger(statistiques.nombre) &&
+        statistiques.nombre >= 0
+      ) {
+        return { somme: statistiques.somme, nombre: statistiques.nombre };
+      }
+    }
+
+    return historique.reduce<StatistiquesNotes>((accumule, resultat) => ({
+      somme: accumule.somme + (resultat.noteSur20 ?? calculerNoteSur20(resultat.score, resultat.total)),
+      nombre: accumule.nombre + 1,
+    }), { somme: 0, nombre: 0 });
   }
 }

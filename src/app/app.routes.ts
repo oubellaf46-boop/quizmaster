@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/creer-quiz/creer-quiz').then(module => module.CreerQuiz),
   },
   {
+    path: 'etudiants',
+    canActivate: [professeurGuard],
+    loadComponent: () => import('./features/etudiants/etudiants').then(module => module.Etudiants),
+  },
+  {
     path: 'quiz/:id',
     canActivate: [authGuard],
     loadComponent: () => import('./features/passage-quiz/passage-quiz').then(module => module.PassageQuiz),

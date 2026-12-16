@@ -1,1 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --color-ink: #0a1a2e;
+  --color-ink-soft: #173451;
+  --color-muted: #526579;
+  --color-blue: #087dcc;
+  --color-blue-dark: #07599a;
+  --color-blue-soft: #e4f4ff;
+  --color-cyan: #40bdf2;
+  --color-line: #d7e3ed;
+  --color-line-strong: #a9bdcd;
+  --color-surface: #ffffff;
+  --color-success: #147c52;
+  --color-danger: #b42332;
+  --shadow-card: 0 12px 32px #0a1a2e0d;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--color-ink);
+  background: #f2f7fb;
+}
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; min-height: 100%; background: #f2f7fb; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 5%, #cbeeff80, transparent 34rem),
+    radial-gradient(ellipse at 92% 38%, #d7ecf850, transparent 32rem),
+    linear-gradient(180deg, #f8fbfe 0%, #eff5fa 100%);
+  color: var(--color-ink);
+}
+
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #35a9ed; outline-offset: 3px; }
+::selection { background: #b8e7ff; color: #061a2d; }
+
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-book {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

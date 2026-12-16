@@ -11,3 +11,10 @@ export interface CompteProfesseur {
   email: string;
   motDePasse: string;
 }
+
+export interface EtudiantAutorise {
+  id: string;
+  nom: string;
+  email: string;
+  apogee: string;
+}

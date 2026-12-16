@@ -25,6 +25,86 @@
           { "texte": "number", "correcte": false }
         ],
         "explication": "Le type boolean ne contient que true ou false."
+      },
+      {
+        "id": "javascript-3",
+        "enonce": "Quel mot-clé empêche la réaffectation d'une variable ?",
+        "reponses": [
+          { "texte": "const", "correcte": true },
+          { "texte": "let", "correcte": false },
+          { "texte": "var", "correcte": false }
+        ],
+        "explication": "const empêche la réaffectation de la variable après son initialisation."
+      },
+      {
+        "id": "javascript-4",
+        "enonce": "Quel opérateur compare aussi le type des valeurs ?",
+        "reponses": [
+          { "texte": "==", "correcte": false },
+          { "texte": "===", "correcte": true },
+          { "texte": "=", "correcte": false }
+        ],
+        "explication": "L'égalité stricte compare la valeur et le type."
+      },
+      {
+        "id": "javascript-5",
+        "enonce": "Quelle méthode transforme chaque élément d'un tableau ?",
+        "reponses": [
+          { "texte": "map()", "correcte": true },
+          { "texte": "push()", "correcte": false },
+          { "texte": "findIndex()", "correcte": false }
+        ],
+        "explication": "map() renvoie un nouveau tableau avec la fonction appliquée à chaque élément."
+      },
+      {
+        "id": "javascript-6",
+        "enonce": "Comment écrit-on une fonction fléchée sans paramètre ?",
+        "reponses": [
+          { "texte": "() => {}", "correcte": true },
+          { "texte": "function => {}", "correcte": false },
+          { "texte": "-> {}", "correcte": false }
+        ],
+        "explication": "Une fonction fléchée commence par ses paramètres entre parenthèses, suivis de =>."
+      },
+      {
+        "id": "javascript-7",
+        "enonce": "Quelle méthode ajoute un élément à la fin d'un tableau ?",
+        "reponses": [
+          { "texte": "push()", "correcte": true },
+          { "texte": "pop()", "correcte": false },
+          { "texte": "shift()", "correcte": false }
+        ],
+        "explication": "push() ajoute un ou plusieurs éléments à la fin du tableau."
+      },
+      {
+        "id": "javascript-8",
+        "enonce": "Quelle valeur représente l'absence intentionnelle de valeur ?",
+        "reponses": [
+          { "texte": "undefined", "correcte": false },
+          { "texte": "null", "correcte": true },
+          { "texte": "NaN", "correcte": false }
+        ],
+        "explication": "null représente explicitement une absence de valeur."
+      },
+      {
+        "id": "javascript-9",
+        "enonce": "Quelle syntaxe crée un tableau vide ?",
+        "reponses": [
+          { "texte": "[]", "correcte": true },
+          { "texte": "{}", "correcte": false },
+          { "texte": "()", "correcte": false }
+        ],
+        "explication": "Les crochets littéraux [] créent un tableau."
+      },
+      {
+        "id": "javascript-10",
+        "enonce": "Quelle instruction permet de choisir entre plusieurs cas ?",
+        "reponses": [
+          { "texte": "switch", "correcte": true },
+          { "texte": "repeat", "correcte": false },
+          { "texte": "define", "correcte": false }
+        ],
+        "explication": "switch exécute un cas correspondant à la valeur évaluée."
       }
     ]
   },
@@ -54,6 +134,86 @@
           { "texte": "@condition", "correcte": false }
         ],
         "explication": "@if est le bloc de contrôle de flux conditionnel des templates Angular."
+      },
+      {
+        "id": "angular-test-3",
+        "enonce": "Quelle fonction crée une valeur calculée à partir d'autres signaux ?",
+        "reponses": [
+          { "texte": "computed()", "correcte": true },
+          { "texte": "effectOnce()", "correcte": false },
+          { "texte": "derive()", "correcte": false }
+        ],
+        "explication": "computed() déclare une valeur dérivée qui se met à jour lorsque ses dépendances changent."
+      },
+      {
+        "id": "angular-test-4",
+        "enonce": "Quel décorateur marque un composant Angular ?",
+        "reponses": [
+          { "texte": "@Component", "correcte": true },
+          { "texte": "@Page", "correcte": false },
+          { "texte": "@View", "correcte": false }
+        ],
+        "explication": "@Component fournit les métadonnées d'un composant Angular."
+      },
+      {
+        "id": "angular-test-5",
+        "enonce": "Quel bloc répète des éléments dans le contrôle de flux moderne ?",
+        "reponses": [
+          { "texte": "@for", "correcte": true },
+          { "texte": "@each", "correcte": false },
+          { "texte": "@loop", "correcte": false }
+        ],
+        "explication": "@for parcourt une collection dans un template Angular."
+      },
+      {
+        "id": "angular-test-6",
+        "enonce": "Quelle fonction injecte un service dans un composant ?",
+        "reponses": [
+          { "texte": "inject()", "correcte": true },
+          { "texte": "provide()", "correcte": false },
+          { "texte": "service()", "correcte": false }
+        ],
+        "explication": "inject() récupère une dépendance depuis l'injecteur Angular."
+      },
+      {
+        "id": "angular-test-7",
+        "enonce": "Quel attribut identifie une option dans un @for ?",
+        "reponses": [
+          { "texte": "track", "correcte": true },
+          { "texte": "keyBy", "correcte": false },
+          { "texte": "identity", "correcte": false }
+        ],
+        "explication": "track associe chaque élément à une clé stable pour optimiser le rendu."
+      },
+      {
+        "id": "angular-test-8",
+        "enonce": "Quel service Angular envoie des requêtes HTTP ?",
+        "reponses": [
+          { "texte": "HttpClient", "correcte": true },
+          { "texte": "RouterOutlet", "correcte": false },
+          { "texte": "FormBuilder", "correcte": false }
+        ],
+        "explication": "HttpClient est le client Angular dédié aux requêtes HTTP."
+      },
+      {
+        "id": "angular-test-9",
+        "enonce": "Quelle fonction de cycle de vie s'exécute après l'initialisation des entrées ?",
+        "reponses": [
+          { "texte": "ngOnInit", "correcte": true },
+          { "texte": "ngOnDestroy", "correcte": false },
+          { "texte": "ngAfterLeave", "correcte": false }
+        ],
+        "explication": "ngOnInit est appelé après l'initialisation des propriétés d'entrée du composant."
+      },
+      {
+        "id": "angular-test-10",
+        "enonce": "Quel outil Angular définit les routes de l'application ?",
+        "reponses": [
+          { "texte": "Routes", "correcte": true },
+          { "texte": "HttpHeaders", "correcte": false },
+          { "texte": "Validators", "correcte": false }
+        ],
+        "explication": "Routes est le type utilisé pour déclarer les routes Angular."
       }
     ]
   },
@@ -83,6 +243,86 @@
           { "texte": "Huit", "correcte": false }
         ],
         "explication": "Un hexagone est un polygone à six côtés."
+      },
+      {
+        "id": "culture-exam-3",
+        "enonce": "Quelle planète est surnommée la planète rouge ?",
+        "reponses": [
+          { "texte": "Mars", "correcte": true },
+          { "texte": "Vénus", "correcte": false },
+          { "texte": "Neptune", "correcte": false }
+        ],
+        "explication": "L'oxyde de fer présent à sa surface donne à Mars sa couleur rougeâtre."
+      },
+      {
+        "id": "culture-exam-4",
+        "enonce": "Quel océan se trouve entre l'Afrique et l'Australie ?",
+        "reponses": [
+          { "texte": "Océan Indien", "correcte": true },
+          { "texte": "Océan Arctique", "correcte": false },
+          { "texte": "Océan Atlantique", "correcte": false }
+        ],
+        "explication": "L'océan Indien sépare notamment l'Afrique de l'Australie."
+      },
+      {
+        "id": "culture-exam-5",
+        "enonce": "Quel est le symbole chimique de l'eau ?",
+        "reponses": [
+          { "texte": "H₂O", "correcte": true },
+          { "texte": "CO₂", "correcte": false },
+          { "texte": "O₂", "correcte": false }
+        ],
+        "explication": "Une molécule d'eau contient deux atomes d'hydrogène et un atome d'oxygène."
+      },
+      {
+        "id": "culture-exam-6",
+        "enonce": "Combien de jours compte une année bissextile ?",
+        "reponses": [
+          { "texte": "366", "correcte": true },
+          { "texte": "365", "correcte": false },
+          { "texte": "364", "correcte": false }
+        ],
+        "explication": "Une année bissextile compte 366 jours, avec un jour supplémentaire en février."
+      },
+      {
+        "id": "culture-exam-7",
+        "enonce": "Quel instrument mesure la température ?",
+        "reponses": [
+          { "texte": "Thermomètre", "correcte": true },
+          { "texte": "Baromètre", "correcte": false },
+          { "texte": "Altimètre", "correcte": false }
+        ],
+        "explication": "Un thermomètre mesure la température."
+      },
+      {
+        "id": "culture-exam-8",
+        "enonce": "Sur quel continent se trouve le Japon ?",
+        "reponses": [
+          { "texte": "Asie", "correcte": true },
+          { "texte": "Europe", "correcte": false },
+          { "texte": "Amérique du Sud", "correcte": false }
+        ],
+        "explication": "Le Japon est un pays insulaire d'Asie de l'Est."
+      },
+      {
+        "id": "culture-exam-9",
+        "enonce": "Quel gaz les plantes absorbent-elles principalement pour la photosynthèse ?",
+        "reponses": [
+          { "texte": "Dioxyde de carbone", "correcte": true },
+          { "texte": "Hélium", "correcte": false },
+          { "texte": "Hydrogène", "correcte": false }
+        ],
+        "explication": "Les plantes absorbent du dioxyde de carbone et utilisent la lumière pour la photosynthèse."
+      },
+      {
+        "id": "culture-exam-10",
+        "enonce": "Combien de minutes y a-t-il dans deux heures ?",
+        "reponses": [
+          { "texte": "120", "correcte": true },
+          { "texte": "100", "correcte": false },
+          { "texte": "90", "correcte": false }
+        ],
+        "explication": "Deux heures correspondent à 2 × 60, soit 120 minutes."
       }
     ]
   }

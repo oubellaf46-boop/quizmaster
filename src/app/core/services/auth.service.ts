@@ -1,5 +1,6 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { CompteProfesseur, Utilisateur } from '../../shared/models/utilisateur.model';
+import { StudentRegistryService } from './student-registry.service';
 
 const CLE_UTILISATEUR = 'qm_user';
 const CLE_PROFESSEURS = 'qm_profs';
@@ -10,6 +11,7 @@ const COMPTE_PROFESSEUR_DEMO: CompteProfesseur = {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+  private readonly registreEtudiants = inject(StudentRegistryService);
   private readonly utilisateurSignal = signal<Utilisateur | null>(this.lireUtilisateur());
   readonly utilisateur = this.utilisateurSignal.asReadonly();
   readonly connecte = computed(() => this.utilisateurSignal() !== null);
@@ -22,13 +24,21 @@ export class AuthService {
   }
 
   connexionEtudiant(email: string, apogee: string): boolean {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{7}$/.test(apogee)) {
+    const emailNormalise = email.trim().toLowerCase();
+    const apogeeNormalise = apogee.trim();
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalise) ||
+      !/^\d{7}$/.test(apogeeNormalise) ||
+      !this.registreEtudiants.estAutorise(emailNormalise, apogeeNormalise)
+    ) {
       return false;
     }
     const utilisateur: Utilisateur = {
-      email,
-      apogee,
-      pseudo: email.split('@')[0] || email,
+      email: emailNormalise,
+      apogee: apogeeNormalise,
+      pseudo: this.registreEtudiants.etudiants().find(etudiant => etudiant.apogee === apogeeNormalise)?.nom
+        ?? emailNormalise.split('@')[0]
+        ?? emailNormalise,
       role: 'etudiant',
     };
     this.enregistrerUtilisateur(utilisateur);
@@ -60,6 +70,15 @@ export class AuthService {
 
   private lireUtilisateur(): Utilisateur | null {
     const donnees = localStorage.getItem(CLE_UTILISATEUR);
-    return donnees ? JSON.parse(donnees) as Utilisateur : null;
+    if (!donnees) return null;
+    const utilisateur = JSON.parse(donnees) as Utilisateur;
+    if (
+      utilisateur.role === 'etudiant' &&
+      (!utilisateur.apogee || !this.registreEtudiants.estAutorise(utilisateur.email, utilisateur.apogee))
+    ) {
+      localStorage.removeItem(CLE_UTILISATEUR);
+      return null;
+    }
+    return utilisateur;
   }
 }
